@@ -1,4 +1,4 @@
-version: "2"
+version: "0.1.4"
 slug: "led-pixel-controller"
 name: "LED Pixel Controller"
 type: "sw.application"
