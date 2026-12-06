@@ -1,14 +1,22 @@
-version: "0.1.5"
-slug: "led-pixel-controller"
 name: "LED Pixel Controller"
+description: "Remotely control and program configurable RGB LED pixel matrices, strings, trees, and more with this handy all-in-one setup."
 type: "sw.application"
+post-provisioning: >-
+  ## Usage instructions
+  
+  Once your device joins the fleet you'll need to allow some time for it to download the application. When it's completed you should be able to access Glediator via the VNC web interface by entering http://led-pixel-controller or http://led-pixel-controller.local in a web browser.
+
+  For deploying to your own fleet use the 'fork this fleet' button above and set a device up within balenaCloud.
 assets:
-  - url: "https://github.com/balenalabs-incubator/led-pixel-controller"
-    name: "repository"
-  - url: "https://raw.githubusercontent.com/balenalabs-incubator/led-pixel-controller/master/logo.png"
-    name: "logo"
+  repository:
+    type: "blob.asset"
+    data:
+      url: "https://github.com/chrisys/led-pixel-controller"
+  logo:
+    type: "blob.asset"
+    data:
+      url: "https://raw.githubusercontent.com/chrisys/led-pixel-controller/master/logo.png"
 data:
-  description: "Remotely control and program configurable RGB LED pixel matrices, strings, trees, and more with this handy all-in-one setup."
   applicationEnvironmentVariables:
     - ENABLE_TIMER: 1
     - TIMER_ON: '20 16 * * *'
@@ -21,3 +29,4 @@ data:
     - "raspberrypi4-64"
     - "fincm3"
     - "jetson-nano"
+version: 0.1.5
