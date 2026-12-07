@@ -2,3 +2,6 @@
 .github
 README.md
 repo.yml
+# Not needed in container builds
+docs/
+hardware/
