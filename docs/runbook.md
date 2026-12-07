@@ -15,7 +15,7 @@ A fake tree on the front deck railing carrying addressable pixels, viewed in the
 | Controller | FadeCandy board, 8 outputs (64 pixels max each), outputs 0-6 in use, output 7 free |
 | Computer | Raspberry Pi 3 (armv7hf) in the balena fleet `fadecandy`, online and operational on 2026-12-06 |
 | Power | Mean Well 5V supply **(check model and rating)**, inline fuse added Dec 2022 |
-| Cabling | CAT6 extensions with JST SM connectors, two per string: one for data and power, one for power injection |
+| Cabling | CAT6 extensions with JST SM connectors, one per string (7 total), carrying data and power to the first pixel. No power injection at the far end; each feed powers 50 pixels |
 | Mount | Custom 3D-printed deck-rail mount, TreeMount v7 (Fusion 360), replaces the tree's three legs. Details below. |
 
 ## Repo
@@ -71,7 +71,7 @@ Measured from `TreeMount.step`, in millimetres.
 | Hex socket | 62 across flats, 60 deep, blind (solid 10 floor) |
 | Screw holes | 4 x 8 diameter, about 136.4 to 137.0 apart, slightly irregular |
 
-- The hex matches the tree's own hexagonal base collar. The fit is loose.
+- The hex matches the tree's own hexagonal base collar (60.6 to 60.9 across flats, 70 tall). The fit was reasonable when printed. On 2026-12-06 it was very tight, probably heat distortion from summer storage outdoors (not confirmed). See `hardware/measurements.md`.
 - It sits on the deck handrail cap (believed 2x6, **check**) directly over a post, held by zip ties through the holes and around the rail. Installed fresh each season.
 - A zip tie failed in heavy wind some years ago and the tree hung from its CAT6 cables.
 
@@ -89,7 +89,7 @@ Goal: a 3D-printed frame that fixes column alignment, pixel aim, bunching at the
 ### Decided
 
 - Keep the 360 degree layout.
-- **Flip the fold.** Hang each string as an inverted V: up one column, over the crown, down the next. Both ends of every string, and all 14 CAT6 terminations, land at the base. The peak carries only 7 folds of pixel wire.
+- **Flip the fold.** Hang each string as an inverted V: up one column, over the crown, down the next. Both ends of every string land at the base: the fed end with its CAT6 termination (7 total) and the free end. The peak carries only 7 folds of pixel wire.
 - Design work happens in the existing repo with Claude Code. No new repo.
 - Keep the CAT6 harness for now.
 

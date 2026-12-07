@@ -1,0 +1,134 @@
+# SPEC: Tree frame (mast, crown, base ring) and what it asks of the mount
+
+Date: 2026-12-06. Status: option D chosen by Billy on 2026-12-06. Spokes: 5/16 in zinc threaded rod from Home Depot (the hub accepts 5/16 in or M8).
+
+## Decided by Billy (2026-12-06)
+
+- **Hybrid stringing.** Strings still lie partly on the branches. The frame gives each string a fixed
+  top point (a crown on the mast, which may sit a few inches above the tree's apex) and a bottom ring
+  that holds the 14 columns at even spacing.
+- **The ring is held by real hardware**, not hung from the strings.
+- **Target the 2026 season.** Minimum win: mount, mast and crown. Next: the base ring. Deferred to
+  after the season: pixel-holder strips (spacing and aim).
+- **Design the whole frame before finalizing the mount.** No attachment points added on a guess.
+
+## The question
+
+How is the base ring held, and what does that require of Mount v8?
+
+## What others do
+
+Small pixel trees built like mega trees nearly all use the same layout: a center pole in a base hub,
+straight spokes radiating from the hub, and a ring around the spoke ends. Strings run from a topper
+with hooks or bolts down to the ring, where a short elastic or bungee keeps them taut.
+
+- A commercial 3D-printed kit uses six 15 in spokes for a 6 ft tree (9 in for 4 ft, 21 in for 8 ft).
+- A MakerWorld design uses a radial base hub, eight 445 mm conduit spokes and a 3/4 in PEX ring closed
+  with printed couplers.
+- Toppers are a disc on the pole with one hook, peg or bolt per string.
+
+Those all sit on the ground with the hub staked down. Ours sits on a 139 mm rail, so the hub has to be
+carried by the mount, the trunk or the mast. See Sources.
+
+## Assembly order (corrected 2026-12-06)
+
+An earlier draft claimed a hub at the trunk had to be a separate piece fitted after the tree. Billy
+pointed out that is only true of a hub that hugs the 20 trunk. A hub whose center opening is larger
+than the collar (62 across flats, 72 across corners) can be part of the mount: hub and ring go on
+first, the tree drops through, then the lights are strung. That is option D below.
+
+## Options
+
+### A. Split hub clamped around trunk and mast, radial spokes, PEX ring
+
+A two-piece printed hub closes around the bottom trunk section (20 over its tinsel wrap) and the mast (26.67) and is drawn
+together with M6 bolts. Spokes plug into radial sockets in the hub. A PEX ring clips to the spoke ends.
+
+- Gripping two parallel tubes stops the hub from rotating. Both tubes are already pinned in the mount.
+- The hub can sit at whatever height the ring needs to be, anywhere the trunk is clear of branches.
+- It is the proven hub-and-spoke layout, lifted off the ground.
+- The mount needs nothing new. Its job stays: hold the trunk and mast, and stay on the rail.
+- Cost: one more printed assembly, and the loads pass through the trunk and mast before the mount.
+
+### D. Hub built into the top of the mount, radial spokes, ring (recommended)
+
+The top of the mount block becomes the hub: a wider tier around the hex and mast openings, with six
+spoke sockets radiating from the trunk axis. The sockets start outside the hex socket, so they do not
+pass through the middle. The mast sits on one side, so the six spokes are placed around it.
+
+- Assembly is hub and ring first, then the tree, then the lights.
+- One printed part. Loads go straight into the mount and the straps, not through the trunk.
+- Nothing clamps onto the trunk, which is wrapped in tinsel and would be a poor clamping surface.
+- The wider tier is at the top of the block, which is the face on the bed when printed upside down.
+- Cost: the ring height is fixed at the top of the mount, about 90 above the rail. Strings that end
+  higher reach the ring through their elastics, which is how ground-based trees do it.
+- Cost: the spoke choice (PVC or threaded rod) changes the mount, so it must be decided first.
+
+### B. Spokes anchored in the mount
+
+Rods pass through the mount block (for example through the two tether holes) and stick out both sides.
+
+- Fewest parts, and the load goes straight into the mount.
+- The sockets fill the middle of the block, so spokes cannot be radial. They would be two parallel
+  rods across the rail, with nothing supporting the ring along the rail.
+- The ring height is fixed at about 60 above the rail, wherever the strings actually end.
+- Needs mount changes (rod size, nut pockets), which is the coupling Billy wants to avoid guessing at.
+
+### C. Ring hung from the crown and steadied with cords
+
+- Least hardware. Rejected by Billy's decision that the ring is held by hardware; it also swings.
+
+## Recommendation
+
+Option D. It is the integrated design, it gives the assembly order Billy described, and it avoids
+clamping on the wrapped trunk. Option A remains the fallback if the ring turns out to need a height
+well above the mount.
+
+Proposed parts, all sizes to be confirmed by the measurements below:
+
+| Part | Proposal |
+| --- | --- |
+| Mast | 3/4 in Schedule 40 PVC (on hand), cut to tree height plus 100 to 150 |
+| Crown | Printed. Clamps on the mast top, with an arm that brings its center back 54.4 over the trunk axis. 7 fold hooks, sized so an 8th fits |
+| Trunk clips | Printed, 2 or 3, one size per trunk section |
+| Hub | Part of the mount: a wider top tier with six radial spoke sockets |
+| Spokes | 6, about 400 long for a 900 ring. Chosen: 5/16 in zinc threaded rod (slim, roughly 40% of the stiffness of 3/4 in PVC by calculation). PVC was the alternative (stiffest, free, bulky) |
+| Ring | 1/2 in or 3/4 in PEX closed with a printed coupler, or a hula hoop if one is the right diameter. 14 tie-off points, one elastic per string end |
+
+## What this means for Mount v8
+
+D was chosen and the mount model is revised (2026-12-06): the top 26 of the block is a hub tier with
+six spoke anchors for 5/16 in rod (M8 also fits), 78 above the rail top. Sockets, lips, strap path, cross-bolts and drains are
+unchanged. Hardware for the spokes: three 5/16 in-18 x 3 ft threaded rods (cut in half), at least 12
+5/16 in-18 nuts for the anchors plus more for the ring clips, and 6 washers.
+
+## Needed to size it
+
+- **Wire length between pixels.** Each string is 25 pixels per leg, so this sets the leg length and
+  therefore how far below the crown the ring can sit. If the legs are shorter than crown-to-mount, the
+  ring has to sit higher up the trunk. This is the main reason the ring height must stay adjustable.
+- **Base diameter** (widest branch spread), which sets the ring diameter and spoke length.
+- **Tree height** as measured, and the **trunk section diameters** and where the trunk is clear of
+  branch hinges (for the hub and the clips).
+
+## Sizing check with the measurements so far (2026-12-06)
+
+Pixel pitch is about 76 (3 in), so each 25-pixel leg carries about 1,870 of wire from the crown fold
+to its last pixel. With the ring 78 above the rail and 900 across, and the crown about 1,930 above the
+rail (6 ft claimed tree height plus about 100), the straight line from crown to ring is about 1,890.
+So the last pixel of each leg lands roughly at the ring, or a little above it once the wire drapes
+over branches. The fixed ring height works. This rests on the claimed tree height, which has not been
+measured.
+
+## Not analyzed
+
+No strength or wind analysis has been done. Spoke stiffness figures are hand calculations.
+
+## Sources
+
+- https://mattosdesigns.com/products/3d-printed-seed-pixel-tree-kit-easy-setup-storage-assembly
+- https://makerworld.com/en/models/3535560
+- https://makerworld.com/en/models/1994159
+- https://stlfinder.com/model/mini-tree-topper-and-base-Xh0w9sSS/6236878
+- https://sequences.lightorama.com/products/megatreeframe
+- https://thechristmaslightemporium.com/products/24-peg-hook-head-screw-on-with-star-mount-adaptor-for
