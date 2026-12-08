@@ -38,6 +38,9 @@ Print upside down (block top on the bed), no supports, in ASA (Billy, 2026-12-06
   141.7 (141.5), hex socket across flats 61.6 (62.0), PVC socket 27.0 (27.3). The rail corner shows
   inside the lip window with the piece seated. No dimension changes. Still to do with a real strap:
   pass it through the tunnel and windows and pull it tight.
+- Spoke anchor checked on the test piece on 2026-12-07 with a full 36 in length of 5/16 in rod: the
+  nut dropped into the pocket lines up with the hole, the rod threads in until it bottoms out, and
+  with the outer nut finger tight the rod is secure and rigid. No change to the anchor.
 - The mast end is the back of the tree and the CAT6 harness (7 cables) arrives there, so the two
   cable-tie slots stay at the mast end. Cables that cross to the hex side are tied along the spokes.
 - Billy reviews the model in Fusion (`hardware/exports/mount-v8.step`).

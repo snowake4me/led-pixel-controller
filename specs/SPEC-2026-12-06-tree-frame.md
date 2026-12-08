@@ -89,7 +89,7 @@ Proposed parts, all sizes to be confirmed by the measurements below:
 | Part | Proposal |
 | --- | --- |
 | Mast | 3/4 in Schedule 40 PVC (on hand), cut to tree height plus 100 to 150 |
-| Crown | Printed. Clamps on the mast top, with an arm that brings its center back 54.4 over the trunk axis. 7 fold hooks, sized so an 8th fits |
+| Crown | Printed. Superseded 2026-12-07 by `specs/SPEC-2026-12-07-crown.md`: centered on the mast with no arm, 14 open notches in 7 pairs. (Was: an arm bringing its center back 54.4 over the trunk axis, 7 fold hooks) |
 | Trunk clips | Printed, 2 or 3, one size per trunk section |
 | Hub | Part of the mount: a wider top tier with six radial spoke sockets |
 | Spokes | 6, about 400 long for a 900 ring. Chosen: 5/16 in zinc threaded rod (slim, roughly 40% of the stiffness of 3/4 in PVC by calculation). PVC was the alternative (stiffest, free, bulky) |
@@ -119,6 +119,29 @@ rail (6 ft claimed tree height plus about 100), the straight line from crown to 
 So the last pixel of each leg lands roughly at the ring, or a little above it once the wire drapes
 over branches. The fixed ring height works. This rests on the claimed tree height, which has not been
 measured.
+
+## Sizing check with the measured height (2026-12-07)
+
+The tree measures 1,727 (68 in) from the bottom of the socket to the tip, not the 1,829 claimed. In
+Mount v8 the collar seats about 20 above the rail, so the tip is about 1,747 above the rail. For the
+last pixel of a 1,870 leg to land on the ring (78 above the rail, 450 radius), the crown fold has to
+be about 1,890 above the rail, which is about 145 (5.75 in) above the tip. The fixed ring height
+still works. Cut the mast long (about 1,980, 78 in) and trim it once a leg has been measured from
+pixel 1 to pixel 25 and hung.
+
+## Decisions on 2026-12-07
+
+- **All 7 strings go on the tree** (14 columns). In past seasons only 5 were on the tree and 2 ran
+  along the rail as garland, because the tree could not carry more. The repo's grid already assumes
+  14 columns. Garland, if wanted, becomes an 8th string on the free FadeCandy output.
+- **Spoke-to-ring joint:** printed clip with a captive 5/16 in nut; the rod end stays buried in the
+  clip, so six 18 in rods need no trimming. First draft: `hardware/base-ring/spoke_clip_v1.py`.
+- **Overview of the whole frame:** `docs/images/frame-overview.png`, from `hardware/frame_overview.py`.
+- **Ring size (decided):** the 10 ft PEX stick uncut, about 970 across. No PEX cut, three rod cuts
+  in total. The ring closes with a printed sleeve, `hardware/base-ring/ring_sleeve_v1.py`.
+- **Spoke nuts:** push-in TPU plugs keep the nuts in their pockets when the rods are out, six for
+  the mount hub and six for the clips (`hardware/mount/nut_plug_v1.py`). Glue was ruled out: a nut
+  set crooked would block the rod for good.
 
 ## Not analyzed
 

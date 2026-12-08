@@ -19,10 +19,10 @@ Source list: "Needed before design starts" in `docs/runbook.md`.
 
 | Item | Value | Date measured | Notes |
 | --- | --- | --- | --- |
-| Tree height | 6 ft claimed (1829) | | Walmart label, believed optimistic; includes the upright top branch. Not measured |
+| Tree height | 68 in (1727) | 2026-12-07 | Bottom of the socket (plate top of the v7 mount) to the tip of the top upright stem, all 3 sections assembled, branches not spread. Sold as 6 ft (1829). The top stem is flimsy and must carry no load |
 | Base diameter (widest branch spread) | about 36 in (914), tip to tip | 2026-12-06 | Tape across the bottom section's branches; Billy calls it an inch or two optimistic, so 865 to 915 |
 | Trunk diameter at the mount | 19.5 bare tube; 20 over the tinsel wrap | 2026-12-06 | Bottom section. The wrap adds only about 0.5 |
-| Trunk diameter at the top | TBD | | Smaller than the bottom. The trunk is 3 (possibly 4) sections that step down in diameter going up; 20 applies to the bottom section only. Measure each section |
+| Trunk diameter at the top | TBD | | Smaller than the bottom. The trunk is 3 sections (confirmed 2026-12-07) that step down in diameter going up; 20 applies to the bottom section only. Measure each section |
 | Hex collar across flats | 60.6, 60.85, 60.9 | 2026-12-06 | v7 socket is modeled at 62.0 (confirmed in the STEP) |
 | Hex collar height | 70 | 2026-12-06 | v7 socket is 60 deep, so 10 stands proud |
 | v7 socket across flats, as printed | TBD | | At the mouth and as deep as calipers reach |
@@ -40,7 +40,11 @@ Source list: "Needed before design starts" in `docs/runbook.md`.
 | Item | Value | Date measured | Notes |
 | --- | --- | --- | --- |
 | Wire length between pixels (Alitove) | about 3 in (76) | 2026-12-06 | Center to center, by tape, hard to measure exactly. 25 pixels per leg gives about 1,870 of wire from the crown fold to the last pixel. A direct measurement from pixel 1 to pixel 25 would confirm it |
-| CAT6 bundle diameter at the base | TBD | | 14 cables; sizes the cable clamp |
+| Bullet body length | 33.05 | 2026-12-07 | |
+| Bullet diameter at the wire end | 11.45 | 2026-12-07 | Must not pass through a crown notch |
+| Wire between pixels | Two flat 3-conductor ribbons leave the back of each bullet | 2026-12-07 | One ribbon: about 6.44 wide, 1.6 thick. Both stacked: 3.28 thick |
+| Pixel spacing by caliper | about 78.4 | 2026-12-07 | Center to center between two LEDs. Billy trusts the 3 in tape reading more. Either value works for the crown: the bullets hang 13 to 14 below its plate |
+| CAT6 bundle diameter at the base | TBD | | 7 cables, one per string (corrected 2026-12-07; no far-end power injection); sizes the cable clamp |
 
 ## Electrical and software
 
@@ -67,4 +71,4 @@ Source list: "Needed before design starts" in `docs/runbook.md`.
 | `docs/runbook.md` | In repo |
 | `hardware/reference/TreeMount-v7.step` | In repo |
 | `hardware/reference/TreeMount-v7.f3d` | In repo |
-| Photo of the mount on the rail | Not in repo |
+| Photo of the mount on the rail | `docs/images/mount-on-rail.jpg` |

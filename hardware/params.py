@@ -36,3 +36,7 @@ SPOKE_NUT_T = 6.9
 # --- Pixels (measured 2026-12-06, by tape, approximate) ---
 PIXEL_PITCH = 76.2          # 3 in, center to center along the wire
 PIXELS_PER_LEG = 25         # 50 per string, folded at the crown
+PIXEL_BASE_D = 11.45        # bullet diameter at the wire end
+PIXEL_RIBBON_W = 6.44        # one 3-conductor ribbon, width
+PIXEL_RIBBON_T = 1.6         # one ribbon, thickness
+STRINGS = 7
