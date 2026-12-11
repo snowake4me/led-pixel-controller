@@ -64,13 +64,13 @@ Git and balena are separate. `git push` only updates GitHub. `balena push` sends
 |---|---|
 | Fleet | `fadecandy` (slug `snowake4me/fadecandy`), armv7hf, created 2020-12-05 |
 | Device | `PiCandy`, UUID `30f289f`, balenaOS 2.115.1+rev3, operational |
-| Release on the device | 0.1.4 (current and target). This is the rollback target |
+| Release on the device | 0.1.4 (current and target), built 2021-12-12, commit `45f508c5b3bf90b5964298bf0742c733`. This is the rollback target |
 | Release policy | Track latest: a normal (non-draft) push goes to the Pi as soon as it builds |
 | Releases kept | 15, back to 0.0.0+rev9 |
 
 **One-time setup**
 
-1. Install the current balena CLI: download the macOS `-installer.pkg` from the balena-cli releases page on GitHub and run it. Version 15.0.0, found on this Mac on 2026-12-10, has expired and refuses to run.
+1. Install the current balena CLI: download the macOS `-installer.pkg` from the balena-cli releases page on GitHub and run it. Version 15.0.0 had expired and refused to run; 26.1.1 was installed on 2026-12-10.
 2. `balena version`, then `balena login`.
 3. `balena fleet list` (expect `fadecandy`) and `balena device list --fleet fadecandy` (expect `PiCandy`, `30f289f`).
 
@@ -78,7 +78,7 @@ Git and balena are separate. `git push` only updates GitHub. `balena push` sends
 
 1. Commit the change on the working branch first, so the release matches a commit.
 2. Note the release the device runs now: `balena release list fadecandy`, or the device page in the dashboard. This is the rollback target.
-3. From the repo root: `balena push fadecandy --draft`. A draft release is built but no device moves to it. **(check the flag with `balena push --help`)**
+3. From the repo root: `balena push fadecandy --draft`. A draft release is built but no device moves to it. (flag confirmed in CLI 26.1.1)
 4. If the build fails, nothing has changed on the Pi. Read the build log and fix.
 5. If it builds, move the one device onto it: `balena device pin <uuid> <new release commit>`. Watch the device page until all four services are running, then test (fcserver page on port 7890, then Glediator over VNC).
 6. Good: `balena release finalize <new release commit>`, then `balena device track-fleet <uuid>`.
