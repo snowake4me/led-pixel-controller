@@ -136,12 +136,29 @@ pixel 1 to pixel 25 and hung.
   14 columns. Garland, if wanted, becomes an 8th string on the free FadeCandy output.
 - **Spoke-to-ring joint:** printed clip with a captive 5/16 in nut; the rod end stays buried in the
   clip, so six 18 in rods need no trimming. First draft: `hardware/base-ring/spoke_clip_v1.py`.
+  Test clip printed in ABS and checked 2026-12-09: snaps on, will not fall off, and has a
+  little play that lets the ring be shifted by hand. Billy prefers that to a tight clamp, so the
+  14.0 jaw mouth and 0.5 bore fit stay as they are.
+  Rod and captive nut checked the same day: thread in cleanly. The M3 screw through the jaw
+  top is optional and left out for now, since it would take away that play; use it only if the
+  ring creeps in the clips.
+  The other five clips printed 2026-12-09. The brown ABS spool ran out partway, so they finished
+  in grey ABS of the same brand. Two-tone, with no visible defect at the color change.
+- **Ring sleeve:** printed in grey ABS and checked 2026-12-09. Both PEX ends seat snugly against
+  the middle stop. Fit it thin wall toward the tree (the bore curves with the ring), flat side down.
+  The four M3 screws are optional, like the clip's; left out for now.
 - **Overview of the whole frame:** `docs/images/frame-overview.png`, from `hardware/frame_overview.py`.
 - **Ring size (decided):** the 10 ft PEX stick uncut, about 970 across. No PEX cut, three rod cuts
   in total. The ring closes with a printed sleeve, `hardware/base-ring/ring_sleeve_v1.py`.
 - **Spoke nuts:** push-in TPU plugs keep the nuts in their pockets when the rods are out, six for
   the mount hub and six for the clips (`hardware/mount/nut_plug_v1.py`). Glue was ruled out: a nut
-  set crooked would block the rod for good.
+  set crooked would block the rod for good. 2026-12-09: the v1 test plug (black 95A TPU) would not
+  go in. The pocket printed true (7.65 x 13.4 against 7.6 x 13.4) and the plug measured 8.0 x 13.5;
+  solid rubber cannot squeeze into a smaller hole. `nut_plug_v2.py` makes the body a slip fit
+  (7.3 x 13.1) and grips with thin ribs (8.0 x 13.8 over the ribs). Packed as
+  `hardware/exports/nut-plugs-v2.3mf`, same three plates. Printed with 2 walls and 20% gyroid (the
+  donor process had 100% zig-zag), so the body can give a little too. The v2 test plug fits:
+  it slides in by hand, holds firm and comes out with a fingernail under the flange.
 
 ## Not analyzed
 

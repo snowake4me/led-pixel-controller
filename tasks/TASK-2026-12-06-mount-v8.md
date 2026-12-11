@@ -41,6 +41,13 @@ Print upside down (block top on the bed), no supports, in ASA (Billy, 2026-12-06
 - Spoke anchor checked on the test piece on 2026-12-07 with a full 36 in length of 5/16 in rod: the
   nut dropped into the pocket lines up with the hole, the rod threads in until it bottoms out, and
   with the outer nut finger tight the rod is secure and rigid. No change to the anchor.
+- Full mount printed in brown ABS, finished 2026-12-08. The door was opened on the hot part in a
+  cold basement and it cracked between layers at both ends of the block, from the corners of
+  the strap tunnel openings (at the tunnel floor at one end, at the roof at the other). Follow-up design: `tasks/TASK-2026-12-08-mount-v9.md`. Whether the brown part is used
+  this season depends on whether the cracks stop at the tunnels (check the tunnels' inner walls).
+- 2026-12-09: the cracks were glued with CA and the part was strapped onto the rail over the post
+  with the real straps through the tunnels and lip windows. It seats and holds as designed. This
+  brown part is the season's mount; watch the glued seams through the season.
 - The mast end is the back of the tree and the CAT6 harness (7 cables) arrives there, so the two
   cable-tie slots stay at the mast end. Cables that cross to the hex side are tied along the spokes.
 - Billy reviews the model in Fusion (`hardware/exports/mount-v8.step`).

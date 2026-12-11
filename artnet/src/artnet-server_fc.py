@@ -48,6 +48,12 @@ gridarray = [ [0],
 [1, 23,	26,	73,	76,	123,	126,	173,	176,	223,	226,    273,    276, 323, 326],
 [1, 24,	25,	74,	75,	124,	125,	174,	175,	224,	225,    274,    275, 324, 325]]
 
+# 2026 retrofit: the strings now hang as an inverted V. Pixel 0 of each string is at the base ring,
+# the fold between pixels 24 and 25 is over the crown, and pixel 49 is back at the ring. The table
+# above was written for strings that start at the peak, so reverse its rows (row 1 is the top of
+# the picture). Remove this line to go back to strings that start at the peak.
+gridarray = [gridarray[0]] + gridarray[:0:-1]
+
 
 class ArtNet(DatagramProtocol):
     def __init__(self):

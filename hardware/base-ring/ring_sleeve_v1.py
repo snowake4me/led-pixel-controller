@@ -23,7 +23,7 @@ import spoke_clip_v1 as CLIP  # noqa: E402  (same tube size and screw pilot)
 RING_D = 970.0               # ring center line: a 10 ft stick of PEX, uncut
 LENGTH = 80.0                # 40 of grip on each tube end
 WALL = 4.5
-BORE_FIT = 0.5               # bore over the tube, on diameter
+BORE_FIT = 0.8               # bore over the tube, on diameter: a closed bore has to take the oval (16.35)
 STOP_T = 2.0                 # wall between the two tube ends
 PIN_X = (12.0, 30.0)         # screw positions, each side of the middle
 

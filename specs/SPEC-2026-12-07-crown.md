@@ -94,6 +94,13 @@ lengthens the gap the elastics must cover.
   about 1,747 above the rail in Mount v8. The 1,930 crown height above no longer applies.
 - Crown height is set by hanging, not by calculation: leave the mast long (about 1,980), lay one
   string over the crown, slide the crown until the last pixels sit at the ring, then mark and trim.
+  Replaced 2026-12-09: the mast top is far out of reach once it stands, so nothing is adjusted up
+  there, and a whole string cannot be laid out straight to measure. The height is calculated from
+  the caliper pixel pitch (78.4): top pixel about 32 below the saddle and 8 out from it, 24 pitches
+  (1,882) down to the bottom pixel, then the bottom tie (b, bottom pixel to ring) out to the ring
+  at radius 485. Bolt hole up from the pipe bottom = 1,916 + b (b = 25 gives 1,941). Drill, then
+  cut the pipe at least 150 above the hole, all before the first raise. If the first raise shows
+  it off, drill a second hole with the crown turned 90 degrees.
 - The cable count is 7, one per string. Billy corrected the two-per-string description on 2026-12-06.
 - The mount is printing with 5 walls.
 - Still needed before modeling: bullet body length, cable width and thickness, pipe outside diameter.
@@ -115,7 +122,18 @@ across and 59 tall. The ribbon between pixels 25 and 26 lies over a rounded sadd
 (wider than the ribbon, narrower than a bullet) and each string lifts off by hand; no cap. The crown
 slides up the mast to take up slack and is pinned with two M4 screws, and the pipe can stand proud
 for a topper. About 90 is the practical floor: 14 bullets of 11.45 hang around the crown and each
-pair has 1.4 to spare beside its hook. Not yet sliced or reviewed by Billy.
+pair has 1.4 to spare beside its hook.
+
+Accepted by Billy on 2026-12-07 as drawn, including the 10 tip height. Sliced with no supports and
+no warnings; packed as `hardware/exports/crown-v2.3mf`. Further decisions the same day:
+
+- **Pinning:** find the crown height once by hanging a string, drill the pipe straight through
+  there, and use one M4 through-bolt and nut in the sleeve's cross hole. Later years reuse the hole.
+- **Hoisting:** the hooks are open on top, so tie the hanging legs to the mast just below the crown
+  with a hook-and-loop tie before raising it.
+- **Pixel facing is a next-year item.** Both ribbons leave the back of each bullet, so a pixel
+  faces wherever the ribbon twists. Strips (bought, or printed about a bed diagonal long) would fix
+  that and would change how the hooks hold the string.
 
 ## Notes carried from the same discussion
 

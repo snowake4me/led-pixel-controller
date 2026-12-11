@@ -52,6 +52,44 @@ Glediator (reached over VNC) sends Art-Net to the bridge, the bridge maps the gr
 - Timer: `ENABLE_TIMER`, `TIMER_ON`, `TIMER_OFF` in cron format. Times are UTC unless `TZ` is set.
 - The timer starts Glediator output on the same OPC channel xLights uses. Turn the timer off, or stop Glediator output, while running xLights shows.
 
+## Deploying to the Pi (balena)
+
+Written 2026-12-10 from balena's CLI reference (v26). Not yet run end to end; correct this section after the first real push.
+
+Git and balena are separate. `git push` only updates GitHub. `balena push` sends the working folder (whatever is on disk, committed or not) to balena's cloud builder, which builds the four containers and makes a release for the fleet. `.dockerignore` keeps `docs/` and `hardware/` out of the upload.
+
+**The fleet, from the dashboard on 2026-12-10**
+
+| Item | Value |
+|---|---|
+| Fleet | `fadecandy` (slug `snowake4me/fadecandy`), armv7hf, created 2020-12-05 |
+| Device | `PiCandy`, UUID `30f289f`, balenaOS 2.115.1+rev3, operational |
+| Release on the device | 0.1.4 (current and target). This is the rollback target |
+| Release policy | Track latest: a normal (non-draft) push goes to the Pi as soon as it builds |
+| Releases kept | 15, back to 0.0.0+rev9 |
+
+**One-time setup**
+
+1. Install the current balena CLI: download the macOS `-installer.pkg` from the balena-cli releases page on GitHub and run it. Version 15.0.0, found on this Mac on 2026-12-10, has expired and refuses to run.
+2. `balena version`, then `balena login`.
+3. `balena fleet list` (expect `fadecandy`) and `balena device list --fleet fadecandy` (expect `PiCandy`, `30f289f`).
+
+**Each deploy**
+
+1. Commit the change on the working branch first, so the release matches a commit.
+2. Note the release the device runs now: `balena release list fadecandy`, or the device page in the dashboard. This is the rollback target.
+3. From the repo root: `balena push fadecandy --draft`. A draft release is built but no device moves to it. **(check the flag with `balena push --help`)**
+4. If the build fails, nothing has changed on the Pi. Read the build log and fix.
+5. If it builds, move the one device onto it: `balena device pin <uuid> <new release commit>`. Watch the device page until all four services are running, then test (fcserver page on port 7890, then Glediator over VNC).
+6. Good: `balena release finalize <new release commit>`, then `balena device track-fleet <uuid>`.
+7. Bad: `balena device pin <uuid> <old release commit>`. The Pi downloads the old images again and returns to where it was.
+
+**Why the draft and pin steps**
+
+- The images date from 2020. The Art-Net bridge builds on a Python 2 base image and installs `python-twisted` with apt; either may no longer be available, which fails the build (harmless).
+- `fcserver/Dockerfile.template` downloads the fcserver binary from GitHub with `curl -OL` and no failure check. If that download ever returns an error page, the build still succeeds and the container then crash-loops. Pinning back is the recovery.
+- A push from this repo also carries everything else that changed since the device's release (0.1.4), including the hostname change to `led-pixel-controller.local`.
+
 ## Each-winter startup checklist
 
 1. Inspect every JST connector on the CAT6 extensions for corrosion or water before applying power. A shorted extension killed two power supplies in the 2022 season.
@@ -117,7 +155,8 @@ Buy the long parts and print the joints: conduit or PVC for the mast, a PEX hoop
 - xLights path: change the tree model's start corner from top to bottom.
 - Glediator path: reverse the rows of `gridarray` by adding one line after the table:
   `gridarray = [gridarray[0]] + gridarray[:0:-1]`
-  Checked on the table logic only, not on hardware.
+  Added to `artnet/src/artnet-server_fc.py` on 2026-12-10 on the `retrofit` branch. Checked on the table
+  logic only; not pushed to the device and not seen on hardware.
 
 ### Needed before design starts
 

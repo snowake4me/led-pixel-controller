@@ -30,10 +30,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import params as P  # noqa: E402
 
 # ---------------- Design parameters ----------------
-PEX_OD = 15.9                # 1/2 in PEX-B, nominal. Caliper the real tube before printing six
-PEX_FIT = 0.4                # jaw bore over the tube, on diameter
+PEX_OD = 16.05               # 1/2 in PEX-B, measured 2026-12-07: 15.75 to 16.35 (slightly oval)
+PEX_FIT = 0.5                # jaw bore over the tube, on diameter. Holes printed 0.3 to 0.4 small on the mount
 JAW_WALL = 3.5
-JAW_MOUTH = 14.0             # opening the tube snaps through; smaller grips harder
+JAW_MOUTH = 14.0             # opening the tube snaps through; smaller grips harder. Confirmed on the ABS test clip 2026-12-09
 WIDTH = 26.0                 # along the PEX
 BODY_H = 20.0                # the rod block, top to bottom
 INNER_LEN = 22.0             # rod block, from the PEX center line toward the tree

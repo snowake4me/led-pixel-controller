@@ -25,7 +25,7 @@ HERE = Path(__file__).resolve().parent
 for sub in ("", "mount", "crown"):
     sys.path.insert(0, str(HERE / sub))
 import params as P  # noqa: E402
-import mount_v8 as M  # noqa: E402
+import mount_v9 as M  # noqa: E402
 import crown_v1 as C  # noqa: E402
 
 # ---------------- The plan, in numbers ----------------
@@ -33,7 +33,7 @@ TREE_HEIGHT = 1727.0         # bottom of the socket to the tip, measured 2026-12
 COLLAR_SEAT_Z = M.PLATE_T + M.SOCKET_FLOOR_CHAMFER   # where the collar sits in the mount
 TIP_Z = COLLAR_SEAT_Z + TREE_HEIGHT
 TRUNK_D = 20.0
-RING_D = 900.0               # ring center line, centered on the trunk
+RING_D = 970.0               # ring center line, centered on the trunk
 RING_TUBE_D = 15.9           # 1/2 in PEX, nominal
 RING_Z = M.SPOKE_Z + P.SPOKE_ROD_D / 2 + RING_TUBE_D / 2   # resting on the spokes
 SPOKE_LEN = 457.0            # 3 ft rod cut in half

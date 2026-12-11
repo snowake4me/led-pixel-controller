@@ -14,6 +14,9 @@ Source list: "Needed before design starts" in `docs/runbook.md`.
 | Under the cap beside the post | Nothing | 2026-12-06 | Straps have a clear path either side of the post |
 | Post width (along the rail) | 38.65, 38.5 | 2026-12-06 | Straps pass either side of it |
 | Post depth (across the rail) | 139.5 | 2026-12-06 | Same as the rail width |
+| Spoke nut pocket, as printed (v8 test piece, ABS) | 7.65 x 13.4 | 2026-12-09 | Modeled 7.6 x 13.4: open rectangular pockets print true, unlike round holes (0.3 to 0.4 small) |
+| Nut plug v1, as printed (95A TPU) | 8.0 x 13.5 (7.94 to 8.1, 13.45 to 13.64) | 2026-12-09 | Modeled 7.9 x 13.7. Would not go into the pocket |
+| Nut plug v2 fit (95A TPU, 2 walls, 20% gyroid) | Ribs 0.2 grip per side | 2026-12-09 | Slides in by hand, holds firm, comes out with a fingernail under the flange. Nut has a little play, held down. Keep RIB_GRIP 0.2 |
 
 ## Tree
 
@@ -58,8 +61,8 @@ Source list: "Needed before design starts" in `docs/runbook.md`.
 | Item | Value | Notes |
 | --- | --- | --- |
 | Mast pipe | 3/4 in Schedule 40 PVC | Read off the pipe 2026-12-06. Nominal size: 26.67 outside diameter, 20.93 inside, 2.87 wall; not calipered. Several 10 ft sections on hand. The mast seats in the mount, so its outside diameter is a Mount v8 input |
-| Ring spokes | 5/16"-18 zinc-plated threaded rod, three 3 ft lengths cut in half | Home Depot, Everbilt model 2302, $4.70 each (seen 2026-12-06, ordered for store pickup 2026-12-07). Six spokes of about 457. Needs about 24 5/16"-18 hex nuts and 6 washers. The hub also accepts M8 |
-| Ring tube | 1/2 in white PEX-B, one 10 ft stick | Home Depot, Apollo model APPW1012, $4.73 (seen 2026-12-07, ordered for store pickup 2026-12-07). Nominal 5/8 in (15.9) outside diameter; caliper it before the clips are designed. Ring is 900 across, so about 2,827 of tube and one joint. Do not cut until the coupler is designed |
+| Ring spokes | 5/16"-18 zinc-plated threaded rod, three 3 ft lengths cut in half | Home Depot, Everbilt model 2302, $4.70 each (seen 2026-12-06, ordered for store pickup 2026-12-07). Six spokes of about 457. Needs 24 5/16"-18 hex nuts. Nut measured 2026-12-07: 12.5 across flats (12.45 to 12.55); the pockets stay sized for 13.0 so M8 also fits, and the test piece held the nut square. The hub also accepts M8 |
+| Ring tube | 1/2 in white PEX-B, one 10 ft stick | Home Depot, Apollo model APPW1012, $4.73 (seen 2026-12-07, ordered for store pickup 2026-12-07). Outside diameter measured 2026-12-07: 15.75 to 16.35 depending on orientation (slightly oval), 16.05 used. The stick is used uncut: ring about 970 across, one joint |
 | Print material | ASA | Decided 2026-12-06, for UV resistance |
 | Straps | 1 in x 5 ft cam buckle lashing straps, 4-pack | Ordered 2026-12-06. Two used on the mount, two spare. Carbon steel buckles. Slots and tunnels are 28 wide |
 | Cross-bolts | M6 x 100 socket-head cap screws, 304 stainless | Final, 2026-12-06. Ordered with M6 nyloc nuts and 12 mm washers, arriving 2026-12-08. Two needed. Driven with a 5 mm hex key. A switch to 1/4 in was considered and dropped the same day |
