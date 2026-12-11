@@ -21,7 +21,9 @@ RUN install_packages \
     xdotool \
     cron
 
-RUN pip install supervisord-dependent-startup
+# toposort is pinned to the version running on the Pi in release 0.1.4. Newer versions have no
+# setup.py, which this image's Python 2 pip (18.1) cannot install (seen 2026-12-10).
+RUN pip install toposort==1.7 supervisord-dependent-startup==1.4.0
 
 WORKDIR /usr/src/app
 
