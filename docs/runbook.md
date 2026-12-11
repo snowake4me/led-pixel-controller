@@ -87,7 +87,7 @@ Git and balena are separate. `git push` only updates GitHub. `balena push` sends
 **Why the draft and pin steps**
 
 - The images date from 2020. The Art-Net bridge builds on a Python 2 base image and installs `python-twisted` with apt; either may no longer be available, which fails the build (harmless).
-- `fcserver/Dockerfile.template` downloads the fcserver binary from GitHub with `curl -OL` and no failure check. If that download ever returns an error page, the build still succeeds and the container then crash-loops. Pinning back is the recovery.
+- The fcserver base image (`balenalib/raspberry-pi`) is newer than the one 0.1.4 was built on, and the fcserver program is a 2013-era binary that needs the image's system libraries. If the container crash-loops, pin back.
 - A push from this repo also carries everything else that changed since the device's release (0.1.4), including the hostname change to `led-pixel-controller.local`.
 
 ## Each-winter startup checklist
@@ -115,7 +115,7 @@ Measured from `TreeMount.step`, in millimetres.
 
 ## Known issues
 
-- **Do not `balena push` until fcserver is fixed (found 2026-12-10).** `fcserver/Dockerfile.template` downloads `fcserver-rpi` from `github.com/scanlime/fadecandy`, and that repository now returns 404. `curl -OL` has no failure check, so the build would save the error page as the program, report success, and the FadeCandy server would crash-loop: a dark tree. Its base image (`balenalib/raspberry-pi`) was last updated in 2025, so the old cached layer will not be reused. Fix: copy the working binary off the Pi (release 0.1.4 has it at `/usr/src/app/fcserver-rpi` in the `fcserver` container), commit it under `fcserver/`, and change the Dockerfile to `COPY` it.
+- **fcserver no longer downloads its program (fixed in the repo 2026-12-10).** The build used to fetch `fcserver-rpi` from `github.com/scanlime/fadecandy`, which now returns 404; `curl -OL` has no failure check, so a push would have built "successfully" with an error page in place of the program and left the tree dark. The working binary was copied off the Pi (release 0.1.4, 172,892 bytes, sha256 `a3efacd6...7a6fb7`) and committed as `fcserver/fcserver-rpi`. The Dockerfile now copies it and checks the checksum. The Pi's `server.json` was compared with the repo's on the same day: identical. Not yet built by balena.
 - **Other build inputs checked 2026-12-10:** the four base images still exist on Docker Hub (`raspberrypi3-python:2` unchanged since 2019, `raspberrypi3-debian:buster` and `raspberry-pi` updated 2025) and the noVNC 1.2.0 tarball still downloads. Whether `apt` can still install packages on the 2019 Python 2 image is unknown; a failure there fails the build and changes nothing on the Pi.
 - **Glediator could not address 350 pixels (fixed in the repo 2026-12-10, not yet on the Pi).** Release 0.1.4 has presets patched 10 wide and a bridge that expects 14, so the two strings added later never worked in Glediator modes (Billy confirmed). The repo now sends 14 x 25 over 3 Art-Net universes (170, 170 and 10 pixels) and the bridge places pixels by counting across the grid. Checked by simulation under Python 3 (all 350 pixels land correctly, flip included); not run under Python 2, in Glediator, or on hardware.
 - **JST SM connectors are not weather rated.** They are the known failure point.

@@ -3,7 +3,13 @@ FROM balenalib/raspberry-pi
 WORKDIR /usr/src/app
 
 COPY server.json .
-RUN curl -OL https://github.com/scanlime/fadecandy/raw/master/bin/fcserver-rpi
-RUN chmod +x fcserver-rpi
+
+# The FadeCandy server program. It used to be downloaded here from github.com/scanlime/fadecandy,
+# which returned 404 by December 2026. This copy was taken off the Pi on 2026-12-10 from the
+# running release 0.1.4 (ARM 32-bit ELF, 172892 bytes).
+# sha256 a3efacd668f8aea042f4948e25753d3cba603c78451409ca04dbb2da4d7a6fb7
+COPY fcserver-rpi .
+RUN echo "a3efacd668f8aea042f4948e25753d3cba603c78451409ca04dbb2da4d7a6fb7  fcserver-rpi" | sha256sum -c - \
+    && chmod +x fcserver-rpi
 
 CMD ["./fcserver-rpi","server.json"]
