@@ -1,5 +1,11 @@
 FROM balenalib/%%BALENA_MACHINE_NAME%%-python
 
+# This base image is Debian 11 (bullseye). Its security updates left the live mirror (the index
+# is still there but the package files return 404, seen 2026-12-10); the archive host has both.
+RUN find /etc/apt -name '*.list' | xargs sed -i \
+        -e 's|deb.debian.org/debian-security|archive.debian.org/debian-security|' \
+    && echo 'Acquire::Check-Valid-Until "false";' > /etc/apt/apt.conf.d/99archive
+
 # Update software packages
 RUN install_packages \
     iptables \
