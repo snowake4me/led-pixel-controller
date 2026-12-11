@@ -16,9 +16,11 @@ black = (0, 0, 0)
 x_size = 14
 y_size = 25
 
-# This tells the software where the split between 2 universes is
-uni_1_y_size = 14
-uni_2_y_size = 11
+# Glediator sends the grid row by row, top row first, 170 pixels (510 channels) per Art-Net
+# universe. 350 pixels need 3 universes: 170, 170 and 10. These two values must match
+# glediator/scripts/gled_patch_generator.py.
+pixels_per_universe = 170
+universe_count = 3
 
 
 gridarray = [ [0],
@@ -58,73 +60,37 @@ gridarray = [gridarray[0]] + gridarray[:0:-1]
 class ArtNet(DatagramProtocol):
     def __init__(self):
         self.pixels = [ black ] * numLEDs
-        self.uni_1_data_received = 0
-        self.uni_2_data_received = 0
+        self.received = [False] * (universe_count + 1)
 
     def write_pixels(self):
-        if self.uni_1_data_received == 1 and self.uni_2_data_received == 1:
+        # Send a frame once every universe of it has arrived.
+        if all(self.received[1:]):
             client.put_pixels(self.pixels, 1)
-            self.uni_1_data_received = 0
-            self.uni_2_data_received = 0
+            self.received = [False] * (universe_count + 1)
 
-    def datagramReceived(self, data, (host, port)):
-        if ((len(data) > 18) and (data[0:8] == "Art-Net\x00")):
-            rawbytes = map(ord, data)
-            # print(rawbytes)
+    def datagramReceived(self, data, addr):
+        rawbytes = bytearray(data)
+        if ((len(rawbytes) > 18) and (rawbytes[0:8] == bytearray(b"Art-Net\x00"))):
             opcode = rawbytes[8] + (rawbytes[9] << 8)
             protocolVersion = (rawbytes[10] << 8) + rawbytes[11]
             if ((opcode == 0x5000) and (protocolVersion >= 14)):
-                sequence = rawbytes[12]
-                physical = rawbytes[13]
-                sub_net = (rawbytes[14] & 0xF0) >> 4
                 universe = rawbytes[14] & 0x0F
-                net = rawbytes[15]
                 rgb_length = (rawbytes[16] << 8) + rawbytes[17]
-                # print "seq %d phy %d sub_net %d uni %d net %d len %d" % \
-                    # (sequence, physical, sub_net, universe, net, rgb_length)
-                idx = 18
-                x = 1
+                end = min(rgb_length + 18, len(rawbytes))
 
-                if universe == 1:
-                    y = 1
+                if 1 <= universe <= universe_count:
+                    # n counts pixels across the whole grid, row by row from the top left.
+                    n = (universe - 1) * pixels_per_universe
+                    idx = 18
+                    while (idx + 2 < end) and (n < x_size * y_size):
+                        x = n % x_size + 1
+                        y = n // x_size + 1
+                        self.pixels[gridarray[y][x]] = (rawbytes[idx], rawbytes[idx + 1], rawbytes[idx + 2])
+                        idx += 3
+                        n += 1
 
-                    while ((idx < (rgb_length+18)) and (y <= uni_1_y_size)):
-                        r = rawbytes[idx]
-                        idx += 1
-                        g = rawbytes[idx]
-                        idx += 1
-                        b = rawbytes[idx]
-                        idx += 1
-                        # print("x= " + str(x) + ", y=" + str(y) + " r=" + str(r) + ", g=" + str(g) + "b= " +str(b))
-                        self.pixels[gridarray[y][x]] = (r, g, b)
-                        x += 1
-                        if (x > x_size):
-                            x = 1
-                            y += 1
-
-                    self.uni_1_data_received = 1
-
-                if universe == 2:
-                    y = y_size - uni_2_y_size + 1
-
-                    while ((idx < (rgb_length+18)) and (y <= y_size)):
-                        r = rawbytes[idx]
-                        idx += 1
-                        g = rawbytes[idx]
-                        idx += 1
-                        b = rawbytes[idx]
-                        idx += 1
-                        # print("x= " + str(x) + ", y=" + str(y) + " r=" + str(r) + ", g=" + str(g) + "b= " +str(b))
-                        self.pixels[gridarray[y][x]] = (r, g, b)
-                        x += 1
-                        if (x > x_size):
-                            x = 1
-                            y += 1
-
-                    self.uni_2_data_received = 1
-
-
-                self.write_pixels()
+                    self.received[universe] = True
+                    self.write_pixels()
 
 
 reactor.listenUDP(6454, ArtNet())

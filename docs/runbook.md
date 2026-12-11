@@ -27,8 +27,8 @@ A fake tree on the front deck railing carrying addressable pixels, viewed in the
 - `balena.yml` sets timer on at 16:20, off at 00:00, preset `rainbowrain`, time zone America/Los_Angeles. These may only apply when a fleet is first created; the live values are the fleet variables in the dashboard **(check)**.
 - `fcserver/server.json`: one map line per string, OPC channel 1, 50 pixels on each FadeCandy output.
 - `artnet/src/artnet-server_fc.py`: Art-Net to OPC bridge. Holds `gridarray` (which pixel is at each row and column), grid size, and the universe split.
-- `glediator/presets/*.gled`: Glediator scenes, each with an embedded pixel patch. These are still patched 10 wide.
-- `glediator/scripts/gled_patch_generator.py`: generates that patch.
+- `glediator/presets/*.gled`: Glediator scenes, each with an embedded pixel patch (14 wide, 3 universes since 2026-12-10).
+- `glediator/scripts/gled_patch_generator.py`: generates that patch. `update_preset_patch.py` beside it rewrites the patch inside every preset.
 - `snowake4me/fpp` is an unmodified fork of upstream Falcon Player. It holds no tree config.
 
 ## Control path 1: xLights (the one in use)
@@ -115,7 +115,9 @@ Measured from `TreeMount.step`, in millimetres.
 
 ## Known issues
 
-- **Glediator cannot address 350 pixels as configured.** The patch generator allows 170 pixels per universe and 2 universes (340 total), and the bridge splits universes on whole rows that no longer fit. Fix needs 3 universes, a reworked split, and regenerated presets. Only matters if Glediator presets are used. Not confirmed on hardware.
+- **Do not `balena push` until fcserver is fixed (found 2026-12-10).** `fcserver/Dockerfile.template` downloads `fcserver-rpi` from `github.com/scanlime/fadecandy`, and that repository now returns 404. `curl -OL` has no failure check, so the build would save the error page as the program, report success, and the FadeCandy server would crash-loop: a dark tree. Its base image (`balenalib/raspberry-pi`) was last updated in 2025, so the old cached layer will not be reused. Fix: copy the working binary off the Pi (release 0.1.4 has it at `/usr/src/app/fcserver-rpi` in the `fcserver` container), commit it under `fcserver/`, and change the Dockerfile to `COPY` it.
+- **Other build inputs checked 2026-12-10:** the four base images still exist on Docker Hub (`raspberrypi3-python:2` unchanged since 2019, `raspberrypi3-debian:buster` and `raspberry-pi` updated 2025) and the noVNC 1.2.0 tarball still downloads. Whether `apt` can still install packages on the 2019 Python 2 image is unknown; a failure there fails the build and changes nothing on the Pi.
+- **Glediator could not address 350 pixels (fixed in the repo 2026-12-10, not yet on the Pi).** Release 0.1.4 has presets patched 10 wide and a bridge that expects 14, so the two strings added later never worked in Glediator modes (Billy confirmed). The repo now sends 14 x 25 over 3 Art-Net universes (170, 170 and 10 pixels) and the bridge places pixels by counting across the grid. Checked by simulation under Python 3 (all 350 pixels land correctly, flip included); not run under Python 2, in Glediator, or on hardware.
 - **JST SM connectors are not weather rated.** They are the known failure point.
 - **Power supply headroom (check).** 350 pixels at full white is about 21 A at 5V by the usual 60 mA per pixel figure.
 - **Falcon Player in a container was never finished.** The build stalled on VLC in 2020.
