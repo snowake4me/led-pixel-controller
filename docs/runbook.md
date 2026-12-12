@@ -41,7 +41,12 @@ xLights on the Mac sends OPC straight to the FadeCandy server on the Pi. Glediat
 4. Message Data Size = pixels x 3 = **1050** for 350 pixels.
 5. Verify with Tools, Test.
 
-The tree layout (columns, rows, start corner) lives in the xLights model **(check current model settings)**.
+The tree layout lives in the xLights model, which is kept in the separate repo `snowake-xlights-shows`
+(local `~/code/led/xLights/snowake-xlights-shows`, show folder `show/`). As of 2026-12-12 the model is
+`Mod-Tree`: Tree 360, 7 strings, 50 nodes per string, 2 strands per string, start Bottom, direction Left,
+start channel 1 on the `FadeCandy` controller. It has to match how the strings are hung: string 0 at the
+back, strings 0 to 6 going left to right as seen from outside, each string's input leg on the left.
+The direction setting has not yet been checked on the tree.
 
 ## Control path 2: Glediator (original, out of the box)
 
@@ -54,7 +59,7 @@ Glediator (reached over VNC) sends Art-Net to the bridge, the bridge maps the gr
 
 ## Deploying to the Pi (balena)
 
-Written 2026-12-10 from balena's CLI reference (v26). The draft push (step 3) has been run and works as described; the pin, finalize and rollback steps have not been run yet. Tip: add ` 2>&1 | tee /tmp/balena-push.log` to the push so the whole log is kept.
+Written 2026-12-10 from balena's CLI reference (v26). The draft push, pin, finalize and track-fleet steps have all been run (2026-12-10 to 2026-12-12) and work as described; the rollback step has not been needed. Tip: add ` 2>&1 | tee /tmp/balena-push.log` to the push so the whole log is kept.
 
 Git and balena are separate. `git push` only updates GitHub. `balena push` sends the working folder (whatever is on disk, committed or not) to balena's cloud builder, which builds the four containers and makes a release for the fleet. `.dockerignore` keeps `docs/` and `hardware/` out of the upload.
 
@@ -116,7 +121,7 @@ Measured from `TreeMount.step`, in millimetres.
 ## Known issues
 
 - **fcserver no longer downloads its program (fixed in the repo 2026-12-10).** The build used to fetch `fcserver-rpi` from `github.com/scanlime/fadecandy`, which now returns 404; `curl -OL` has no failure check, so a push would have built "successfully" with an error page in place of the program and left the tree dark. The working binary was copied off the Pi (release 0.1.4, 172,892 bytes, sha256 `a3efacd6...7a6fb7`) and committed as `fcserver/fcserver-rpi`. The Dockerfile now copies it and checks the checksum. The Pi's `server.json` was compared with the repo's on the same day: identical. Not yet built by balena.
-- **First draft push, 2026-12-10: failed, harmlessly.** `artnet` built (its package layer came from cache) and `fcserver` built with the vendored binary (checksum OK). `glediator` and `vnc` failed at package install: Debian 10 is gone from `deb.debian.org` and `archive.raspbian.org`, and Debian 11 security packages return 404 there. Both Dockerfiles now rewrite the apt sources to `archive.debian.org` and `legacy.raspbian.org` (checked by URL: all answer 200) before installing. Second draft push the same day: the apt fix worked and `vnc` built; `glediator` then failed at `pip install` because the newest `toposort` has no `setup.py`. It is now pinned to 1.7, the version running on the Pi. **Third draft push: all four services built.** Draft release `2b8d20969e3082822e8ccdd87157173a` (version 0.1.5-1796957059865, not final). The Pi was left on 0.1.4; the draft had not been pinned or tested when this was written.
+- **First draft push, 2026-12-10: failed, harmlessly.** `artnet` built (its package layer came from cache) and `fcserver` built with the vendored binary (checksum OK). `glediator` and `vnc` failed at package install: Debian 10 is gone from `deb.debian.org` and `archive.raspbian.org`, and Debian 11 security packages return 404 there. Both Dockerfiles now rewrite the apt sources to `archive.debian.org` and `legacy.raspbian.org` (checked by URL: all answer 200) before installing. Second draft push the same day: the apt fix worked and `vnc` built; `glediator` then failed at `pip install` because the newest `toposort` has no `setup.py`. It is now pinned to 1.7, the version running on the Pi. **Third draft push: all four services built.** Draft release `2b8d20969e3082822e8ccdd87157173a` (version 0.1.5-1796957059865, not final). The Pi was pinned to it on 2026-12-10 (all four services running, FadeCandy board attached, Glediator loading the 14 x 25 presets). On 2026-12-12 a test frame sent straight to fcserver lit all seven strings on the assembled tree, and the release was finalized as **0.1.5** and the pin removed, so the Pi tracks the fleet again. Rollback target if ever needed: 0.1.4, commit `45f508c5b3bf90b5964298bf0742c733`.
 - **Glediator could not address 350 pixels (fixed in the repo 2026-12-10, not yet on the Pi).** Release 0.1.4 has presets patched 10 wide and a bridge that expects 14, so the two strings added later never worked in Glediator modes (Billy confirmed). The repo now sends 14 x 25 over 3 Art-Net universes (170, 170 and 10 pixels) and the bridge places pixels by counting across the grid. Checked by simulation under Python 3 (all 350 pixels land correctly, flip included); not run under Python 2, in Glediator, or on hardware.
 - **JST SM connectors are not weather rated.** They are the known failure point.
 - **Power supply headroom (check).** 350 pixels at full white is about 21 A at 5V by the usual 60 mA per pixel figure.
@@ -154,11 +159,12 @@ Buy the long parts and print the joints: conduit or PVC for the mast, a PEX hoop
 
 ### Software change for the flip
 
-- xLights path: change the tree model's start corner from top to bottom.
+- xLights path: the tree model starts at the bottom (it was top through 2023). Done in the `Mod-Tree` model.
 - Glediator path: reverse the rows of `gridarray` by adding one line after the table:
   `gridarray = [gridarray[0]] + gridarray[:0:-1]`
   Added to `artnet/src/artnet-server_fc.py` on 2026-12-10 on the `retrofit` branch. Checked on the table
-  logic only; not pushed to the device and not seen on hardware.
+  logic only. Built into release 0.1.5 (final 2026-12-12) and running on the Pi since 2026-12-10; not yet checked on
+  the assembled tree (rainbow rain should fall downward).
 
 ### Needed before design starts
 
