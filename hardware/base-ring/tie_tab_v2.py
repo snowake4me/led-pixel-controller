@@ -15,6 +15,10 @@ the hole. The groove has not been measured (about 1.5 to 2 by photo), so v2 is a
 three tabs that differ only in web thickness, marked with one, two or three notches on the left
 edge. The fins spring out into the recess; the shoulder sits on the flat face.
 
+v2 result (2026-12-10): the 1.2 web clicks in but wobbles a little; 1.6 is solid but the fins do
+not click past it. The final part ("final" below) is 1.4, the one 0.2 layer step between them,
+with no notches.
+
 Axes: X across the tab, Y up when hanging, Z through the thickness. Print flat with the
 recess facing up, no supports, outer brim (the v1 test came off the bed without one).
 """
@@ -28,7 +32,7 @@ LENGTH = 44.0
 THICK = 3.0
 HOLE_Y = 10.0                # hole center above the tab center; leaves 5.6 of wall above the largest hole
 HOLE_D = 12.5                # modeled; prints about 12.15. Best of the v1 test (12.2, 12.5, 12.8)
-WEBS = {"a": 1.2, "b": 1.6, "c": 2.0}   # plate thickness left around the hole
+WEBS = {"a": 1.2, "b": 1.6, "c": 2.0, "final": 1.4}   # plate thickness left around the hole
 RECESS_D = 17.0              # clears the fins; leaves a 3.5 full-thickness rim at the top of the tab
 SLOT_W = 16.0                # bungee slot: takes both strands of 3/16 in cord side by side
 SLOT_H = 6.0
@@ -53,7 +57,7 @@ def build(key):
     depth = THICK - WEBS[key]
     tab -= Pos(0, HOLE_Y, THICK / 2 - depth / 2 + 0.5) * Cylinder(RECESS_D / 2, depth + 1)
     tab -= Pos(0, SLOT_Y, 0) * stadium(SLOT_W, SLOT_H, THICK + 1)
-    for i in range("abc".index(key) + 1):
+    for i in range("abc".index(key) + 1 if key in "abc" else 0):
         tab -= Pos(-WIDTH / 2, -2.0 - 3.0 * i, 0) * Cylinder(MARK_R, THICK + 1)
     return Pos(0, 0, THICK / 2) * tab
 
