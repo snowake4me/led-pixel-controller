@@ -10,6 +10,9 @@ where the plate was 3.0 thick and the hole had to pass the body, not sit in the 
 
 v3 is the same tab with three smaller holes, marked with one, two or three notches on the left
 edge. Everything else comes from v2.
+
+v3 result (2026-12-12): the 12.2 hole (three notches) is right. The 11.9 hole would not pass the
+pixel at all. The final part ("final" below) is 12.2 with no notches: 14 needed, one per leg.
 """
 
 from pathlib import Path
@@ -19,14 +22,14 @@ from build123d import Cylinder, Pos, export_step, export_stl
 import tie_tab_v2 as V2
 
 WEB = 1.4
-HOLES = {"a": 11.6, "b": 11.9, "c": 12.2}    # modeled; expect about 11.25, 11.55, 11.85 printed
+HOLES = {"a": 11.6, "b": 11.9, "c": 12.2, "final": 12.2}    # modeled; expect about 11.25, 11.55, 11.85 printed
 
 
 def build(key):
     V2.WEBS["v3"] = WEB
     V2.HOLE_D = HOLES[key]
     tab = V2.build("v3")
-    for i in range("abc".index(key) + 1):
+    for i in range("abc".index(key) + 1 if key in "abc" else 0):
         tab -= Pos(-V2.WIDTH / 2, -2.0 - 3.0 * i, V2.THICK / 2) * Cylinder(V2.MARK_R, V2.THICK + 1)
     return tab
 
