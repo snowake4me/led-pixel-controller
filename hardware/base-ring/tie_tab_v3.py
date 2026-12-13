@@ -13,6 +13,12 @@ edge. Everything else comes from v2.
 
 v3 result (2026-12-12): the 12.2 hole (three notches) is right. The 11.9 hole would not pass the
 pixel at all. The final part ("final" below) is 12.2 with no notches: 14 needed, one per leg.
+
+Ideas for the next revision (Billy, 2026-12-12), not done:
+- A V-shaped or narrower cord slot, so the cord centers itself and pulls down the middle of the
+  tab and not off to one side.
+- A visible mark that changes with each revision. The v2 and v3 finals look identical, and they
+  had to be kept apart by hand.
 """
 
 from pathlib import Path

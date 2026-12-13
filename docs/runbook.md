@@ -163,8 +163,9 @@ Buy the long parts and print the joints: conduit or PVC for the mast, a PEX hoop
 - Glediator path: reverse the rows of `gridarray` by adding one line after the table:
   `gridarray = [gridarray[0]] + gridarray[:0:-1]`
   Added to `artnet/src/artnet-server_fc.py` on 2026-12-10 on the `retrofit` branch. Checked on the table
-  logic only. Built into release 0.1.5 (final 2026-12-12) and running on the Pi since 2026-12-10; not yet checked on
-  the assembled tree (rainbow rain should fall downward).
+  logic only. Built into release 0.1.5 (final 2026-12-12) and running on the Pi since 2026-12-10; **confirmed on the
+  assembled tree 2026-12-12**: with the scene slowed right down, the rain falls from the crown to the ring,
+  and all seven strings light with no dark block.
 
 ### Needed before design starts
 

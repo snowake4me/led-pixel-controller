@@ -160,6 +160,41 @@ pixel 1 to pixel 25 and hung.
   donor process had 100% zig-zag), so the body can give a little too. The v2 test plug fits:
   it slides in by hand, holds firm and comes out with a fingernail under the flange.
 
+## As built (2026-12-12)
+
+The frame went up on the rail on 2026-12-12 with all seven strings lit. What the build changed or settled:
+
+- **Hanging pitch.** Both ribbons leave the back of each bullet, so a hanging string zigzags with a V at
+  every pixel. The effective pitch is about 70, not the 76 to 78 measured along the wire, and a 25-pixel
+  leg hangs about 66 in, not 74. The crown height worked out from wire length (79 in) was a foot too high.
+- **Crown height.** Set by eye on a hose clamp, not calculated: 71 in from the pipe bottom to the crown
+  bottom left the bottom pixels 1/2 to 1 1/2 in above the ring, which is too close. Raised twice by about
+  2 in each time, so roughly 75 in. Not measured after the last move, and not yet drilled or bolted.
+- **Crown.** The 66 size (`crown-v2-66`), with a printed cap (`hardware/crown/crown_cap_v1.py`) clamped on
+  top to stop strings jumping hooks. The ring of pixels just under the crown is crowded.
+- **Mast.** 96 in of 3/4 in PVC (24 in cut from a 10 ft stick). About 2 ft stands above the crown for a
+  topper. The mast is floppy at that length and fights the trunk; printed spacers
+  (`hardware/mast/trunk_spacer_v1.py`, one per trunk section: 21.65, 19.5 and 10.6 over the wrap) tie the
+  two together at the mount's spacing of 54.4. The top trunk section sits on a plastic peg and adds no
+  stiffness; there the mast steadies the tree.
+- **Ties.** Each leg ends in a printed tab (`hardware/base-ring/tie_tab_v3.py`: 12.2 hole, 1.4 plate at the
+  hole, sunk 17 recess for the fins) on its bottom pixel, tied to the ring with a loop of elastic cord
+  through a cord lock. The loop goes through the tab slot, the lock passes through the loop, goes around
+  the PEX and tucks between the strands. Tension is set by sliding the lock.
+- **Tie spacing.** 14 marks, 360 / 14 degrees apart (217.7 along the tube), made with a printed jig
+  (`hardware/base-ring/tie_spacing_jig_v1.py`) that bridges over the clips and the sleeve. With the sleeve
+  one spacing from a clip, no mark lands on any of the six clips.
+- **Hanging order.** Strings 0 to 6 left to right as seen from outside (counter-clockwise from above),
+  input leg on the left, string 0 and the seam at the back, away from the house.
+- **Assembly order that worked.** Sort and clip the strings with the mast down (three 2 in loom clips per
+  string, the bottom one numbered). Seat the mount backwards, tie the half facing the deck, then unstrap,
+  lift, turn half a turn, reseat and tie the other half. No leaning over the rail.
+- **String 6 is shorter** than the others on both legs, so its ties are longer and its rows sit slightly
+  high. It is at the back.
+
+Open: bolt the mast and trunk into the mount, bolt the crown and cap (M4 x 45 to 50) once the height is
+final, and replace the 3-pin JST connectors with xConnect pigtails.
+
 ## Not analyzed
 
 No strength or wind analysis has been done. Spoke stiffness figures are hand calculations.
