@@ -21,7 +21,7 @@ A fake tree on the front deck railing carrying addressable pixels, viewed in the
 ## Repo
 
 - Local clone: `~/code/led/led-pixel-controller` on the MacBook.
-- **`master` is now the seven-string build.** On 2026-12-06 upstream's last commits were merged into `output-channel` and `master` was fast-forwarded to it (commit `b74990b`). Before that date `master` was stock upstream (5 strings).
+- **`master` is now the seven-string build.** On 2026-12-06 upstream's last commits were merged into `output-channel` and `master` was fast-forwarded to it (commit `b74990b`). Before that date `master` was stock upstream (5 strings). On 2026-12-19 the `retrofit` branch (the 2026 frame, the flip and the 14-column fix) was merged and the default branch was renamed from `master` to `main`. Upstream (`chrisys/led-pixel-controller`) still uses `master`.
 - **`retrofit`** is the working branch for the mount, frame parts, this runbook, and the flip.
 - The device runs release **0.1.4**, built from `output-channel` before the merge. The repo is at 0.1.5, which has not been pushed to balena. Pushing will also change the hostname to `led-pixel-controller.local`.
 - `balena.yml` sets timer on at 16:20, off at 00:00, preset `rainbowrain`, time zone America/Los_Angeles. These may only apply when a fleet is first created; the live values are the fleet variables in the dashboard **(check)**.
