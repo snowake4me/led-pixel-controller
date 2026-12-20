@@ -53,7 +53,7 @@ Source list: "Needed before design starts" in `docs/runbook.md`.
 
 | Item | Value | Date checked | Notes |
 | --- | --- | --- | --- |
-| Power supply model and rating | TBD | | |
+| Power supply model and rating | Mean Well LRS-100-5: 5 V, 18 A, 90 W | 2026-12-12 | From the September 2020 order record, not read off the unit. Bought with the first five Alitove strings (5 V, 12 mm, 50 per string, IP68); strings 6 and 7 came from a 10-pack ordered 2020-12-11 (same Alitove listing family, 500 pixels), which fits string 6 hanging shorter. The other eight strings of that pack have not been located |
 | xLights tree model settings | TBD | | Strings, nodes per string, strands, start corner |
 
 ## Mount hardware on hand

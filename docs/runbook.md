@@ -14,7 +14,7 @@ A fake tree on the front deck railing carrying addressable pixels, viewed in the
 | Stringing today | Each string starts at the peak, runs down one column and back up the next |
 | Controller | FadeCandy board, 8 outputs (64 pixels max each), outputs 0-6 in use, output 7 free |
 | Computer | Raspberry Pi 3 (armv7hf) in the balena fleet `fadecandy`, online and operational on 2026-12-06 |
-| Power | Mean Well 5V supply **(check model and rating)**, inline fuse added Dec 2022 |
+| Power | Mean Well LRS-100-5 (5 V, 18 A, 90 W, per the 2020 order record), inline fuse added Dec 2022 |
 | Cabling | CAT6 extensions with JST SM connectors, one per string (7 total), carrying data and power to the first pixel. No power injection at the far end; each feed powers 50 pixels |
 | Mount | Custom 3D-printed deck-rail mount, TreeMount v7 (Fusion 360), replaces the tree's three legs. Details below. |
 
@@ -124,7 +124,7 @@ Measured from `TreeMount.step`, in millimetres.
 - **First draft push, 2026-12-10: failed, harmlessly.** `artnet` built (its package layer came from cache) and `fcserver` built with the vendored binary (checksum OK). `glediator` and `vnc` failed at package install: Debian 10 is gone from `deb.debian.org` and `archive.raspbian.org`, and Debian 11 security packages return 404 there. Both Dockerfiles now rewrite the apt sources to `archive.debian.org` and `legacy.raspbian.org` (checked by URL: all answer 200) before installing. Second draft push the same day: the apt fix worked and `vnc` built; `glediator` then failed at `pip install` because the newest `toposort` has no `setup.py`. It is now pinned to 1.7, the version running on the Pi. **Third draft push: all four services built.** Draft release `2b8d20969e3082822e8ccdd87157173a` (version 0.1.5-1796957059865, not final). The Pi was pinned to it on 2026-12-10 (all four services running, FadeCandy board attached, Glediator loading the 14 x 25 presets). On 2026-12-12 a test frame sent straight to fcserver lit all seven strings on the assembled tree, and the release was finalized as **0.1.5** and the pin removed, so the Pi tracks the fleet again. Rollback target if ever needed: 0.1.4, commit `45f508c5b3bf90b5964298bf0742c733`.
 - **Glediator could not address 350 pixels (fixed in the repo 2026-12-10, not yet on the Pi).** Release 0.1.4 has presets patched 10 wide and a bridge that expects 14, so the two strings added later never worked in Glediator modes (Billy confirmed). The repo now sends 14 x 25 over 3 Art-Net universes (170, 170 and 10 pixels) and the bridge places pixels by counting across the grid. Checked by simulation under Python 3 (all 350 pixels land correctly, flip included); not run under Python 2, in Glediator, or on hardware.
 - **JST SM connectors are not weather rated.** They are the known failure point.
-- **Power supply headroom (check).** 350 pixels at full white is about 21 A at 5V by the usual 60 mA per pixel figure.
+- **Power supply headroom: none at full white.** 350 pixels at full white is about 21 A at 5 V by the usual 60 mA per pixel figure, and the supply is rated 18 A. Ordinary effects draw far less, but an all-white, full-brightness frame would overload it. A 50-pixel topper would raise the worst case to about 24 A. Keep the master level down, or add a second supply for anything new.
 - **Falcon Player in a container was never finished.** The build stalled on VLC in 2020.
 
 ## Retrofit plan
