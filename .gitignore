@@ -1,1 +1,7 @@
 .DS_Store
+
+# Third-party MakerWorld downloads: reference only, their licenses do not allow redistribution
+hardware/reference/*.3mf
+
+# Python bytecode
+__pycache__/

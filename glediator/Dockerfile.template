@@ -1,5 +1,14 @@
 FROM balenalib/%%BALENA_MACHINE_NAME%%-debian:buster
 
+# Debian 10 (buster) left the live mirrors; its packages are now on the archive hosts. Without this
+# the package install below fails with "does not have a Release file" (seen 2026-12-10). The archive
+# no longer refreshes its Release files, so their expiry date has to be ignored.
+RUN find /etc/apt -name '*.list' | xargs sed -i \
+        -e 's|deb.debian.org/debian-security|archive.debian.org/debian-security|' \
+        -e 's|deb.debian.org/debian|archive.debian.org/debian|' \
+        -e 's|archive.raspbian.org/raspbian|legacy.raspbian.org/raspbian|' \
+    && echo 'Acquire::Check-Valid-Until "false";' > /etc/apt/apt.conf.d/99archive
+
 RUN install_packages \
     x11vnc \
     x11-utils \
@@ -12,7 +21,9 @@ RUN install_packages \
     xdotool \
     cron
 
-RUN pip install supervisord-dependent-startup
+# toposort is pinned to the version running on the Pi in release 0.1.4. Newer versions have no
+# setup.py, which this image's Python 2 pip (18.1) cannot install (seen 2026-12-10).
+RUN pip install toposort==1.7 supervisord-dependent-startup==1.4.0
 
 WORKDIR /usr/src/app
 
